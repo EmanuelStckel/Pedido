@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Eu Te Amo</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffe4e1;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .sim {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .nao {
+      background-color: #f44336;
+      color: white;
+    }
+
+    img {
+      margin-top: 20px;
+      max-width: 200px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="conteudo">
+  <h1>Você me ama?</h1>
+  <button class="sim" onclick="resposta1('sim')">Sim</button>
+  <button class="nao" onclick="resposta1('nao')">Não</button>
+</div>
+
+<script>
+  function resposta1(resp) {
+    const div = document.getElementById("conteudo");
+
+    if (resp === "sim") {
+      div.innerHTML = `
+        <h1>Você quer casar comigo?</h1>
+        <button class="sim" onclick="resposta2('sim')">Sim</button>
+        <button class="nao" onclick="resposta2('nao')">Não</button>
+      `;
+    } else {
+      div.innerHTML = `<h1>Que pena, pq eu te amo :(</h1>
+      <img src="GatinhoTriste.png" alt="Gatinho triste">
+      `;
+    }
+  }
+
+  function resposta2(resp) {
+    const div = document.getElementById("conteudo");
+
+    if (resp === "sim") {
+      div.innerHTML = `
+        <h1>💍🎉</h1>
+        <h2>Eu te amo muito, você vai ser a melhor esposa que eu poderia ter.</h2>
+        <img src="Bolo.png" alt="Bolo de casamento">
+      `;
+    } else {
+      div.innerHTML = `
+        <h1>😢</h1>
+        <h2>Bem, eu queria casar com você.</h2>
+        <img src="GatinhoChorando.webp" alt="Gatinho chorando">
+      `;
+    }
+  }
+</script>
+
+</body>
+</html>
